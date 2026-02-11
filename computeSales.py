@@ -2,6 +2,24 @@ import sys
 import json
 
 
+def build_price_dict(catalogue):
+    """REQ-2: Create price lookup dictionary from catalogue."""
+    prices = {}
+    for product in catalogue:
+        prices[product['title']] = product['price']
+    return prices
+
+
+def compute_total_sales(sales_records, prices):
+    """REQ-2: Compute total cost for all sales."""
+    total = 0.0
+    for sale in sales_records:
+        product_name = sale['Product']
+        quantity = sale['Quantity']
+        total += quantity * prices[product_name]
+    return total
+
+
 def main():
     """Main function."""
     # REQ-1: Receive two JSON files as parameters from command line
@@ -32,6 +50,12 @@ def main():
 
     print(f"Loaded {len(price_catalogue)} products from catalogue")
     print(f"Loaded {len(sales_records)} sales records")
+
+    # REQ-2: Build price lookup and compute sales
+    prices = build_price_dict(price_catalogue)
+    total_cost = compute_total_sales(sales_records, prices)
+
+    print(f"\nTotal Sales: ${total_cost:,.2f}")
 
 
 if __name__ == "__main__":
