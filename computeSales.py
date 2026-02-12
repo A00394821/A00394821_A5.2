@@ -11,11 +11,20 @@ def build_price_dict(catalogue):
 
 
 def compute_total_sales(sales_records, prices):
-    """REQ-2: Compute total cost for all sales."""
+    """REQ-2: Compute total cost for all sales.
+    REQ-3: Handle invalid data (products not in catalogue).
+    """
     total = 0.0
     for sale in sales_records:
         product_name = sale['Product']
         quantity = sale['Quantity']
+
+        # REQ-3: Check if product exists in catalogue
+        if product_name not in prices:
+            print(f"ERROR: Product '{product_name}' not found in catalogue. "
+                  f"Skipping sale.")
+            continue
+
         total += quantity * prices[product_name]
     return total
 
