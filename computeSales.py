@@ -29,6 +29,28 @@ def compute_total_sales(sales_records, prices):
     return total
 
 
+def output_results(total_cost):
+    """REQ-2: Output results to screen and file in human-readable format."""
+    separator = "=" * 50
+    results = [
+        separator,
+        "SALES COMPUTATION RESULTS",
+        separator,
+        f"Total Sales: ${total_cost:,.2f}",
+        separator
+    ]
+
+    # Print to screen
+    print()
+    for line in results:
+        print(line)
+
+    # Write to file
+    with open("SalesResults.txt", 'w', encoding='utf-8') as output_file:
+        for line in results:
+            output_file.write(line + "\n")
+
+
 def main():
     """Main function."""
     # REQ-1: Receive two JSON files as parameters from command line
@@ -64,7 +86,8 @@ def main():
     prices = build_price_dict(price_catalogue)
     total_cost = compute_total_sales(sales_records, prices)
 
-    print(f"\nTotal Sales: ${total_cost:,.2f}")
+    # REQ-2: Output results to screen and file
+    output_results(total_cost)
 
 
 if __name__ == "__main__":
