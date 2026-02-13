@@ -1,5 +1,6 @@
 import sys
 import json
+import time
 
 
 def build_price_dict(catalogue):
@@ -29,14 +30,17 @@ def compute_total_sales(sales_records, prices):
     return total
 
 
-def output_results(total_cost):
-    """REQ-2: Output results to screen and file in human-readable format."""
+def output_results(total_cost, elapsed_time):
+    """REQ-2: Output results to screen and file in human-readable format.
+    REQ-7: Include elapsed time in results.
+    """
     separator = "=" * 50
     results = [
         separator,
         "SALES COMPUTATION RESULTS",
         separator,
         f"Total Sales: ${total_cost:,.2f}",
+        f"Elapsed Time: {elapsed_time:.6f} seconds",
         separator
     ]
 
@@ -53,6 +57,9 @@ def output_results(total_cost):
 
 def main():
     """Main function."""
+    # REQ-7: Start time tracking
+    start_time = time.time()
+
     # REQ-1: Receive two JSON files as parameters from command line
     # REQ-5: Minimum format: python computeSales.py catalogue.json sales.json
     if len(sys.argv) != 3:
@@ -86,8 +93,11 @@ def main():
     prices = build_price_dict(price_catalogue)
     total_cost = compute_total_sales(sales_records, prices)
 
-    # REQ-2: Output results to screen and file
-    output_results(total_cost)
+    # REQ-7: Calculate elapsed time
+    elapsed_time = time.time() - start_time
+
+    # REQ-2, REQ-7: Output results to screen and file
+    output_results(total_cost, elapsed_time)
 
 
 if __name__ == "__main__":
