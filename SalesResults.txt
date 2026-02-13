@@ -2,5 +2,5 @@
 SALES COMPUTATION RESULTS
 ==================================================
 Total Sales: $165,235.37
-Elapsed Time: 0.000247 seconds
+Elapsed Time: 0.000684 seconds
 ==================================================

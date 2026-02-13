@@ -1,3 +1,10 @@
+"""
+Program: computeSales.py
+Description: Computes total sales from product catalogue and sales records.
+"""
+# pylint: disable=invalid-name
+# Filename required by assignment (Req 4) despite PEP 8 snake_case convention
+
 import sys
 import json
 import time
@@ -74,16 +81,17 @@ def main():
     try:
         with open(catalogue_file, 'r', encoding='utf-8') as file:
             price_catalogue = json.load(file)
-    except (OSError, json.JSONDecodeError) as e:
-        print(f"ERROR: Failed to load catalogue file '{catalogue_file}': {e}")
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"ERROR: Failed to load catalogue file '{catalogue_file}': "
+              f"{error}")
         sys.exit(1)
 
     # REQ-1, REQ-3: Load sales record JSON with error handling
     try:
         with open(sales_file, 'r', encoding='utf-8') as file:
             sales_records = json.load(file)
-    except (OSError, json.JSONDecodeError) as e:
-        print(f"ERROR: Failed to load sales file '{sales_file}': {e}")
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"ERROR: Failed to load sales file '{sales_file}': {error}")
         sys.exit(1)
 
     print(f"Loaded {len(price_catalogue)} products from catalogue")
